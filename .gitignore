@@ -39,3 +39,12 @@ vite.config.ts.timestamp-*
 .vscode/*
 !.vscode/extensions.json
 *.iml
+
+# 运行时账号与更新暂存目录
+accountData.json
+playback-state.json
+recommendListDate.json
+musicLibrary.db
+musicLibrary.db-*
+.chocolate-update-*/
+ChocolateMusic-update-error.log

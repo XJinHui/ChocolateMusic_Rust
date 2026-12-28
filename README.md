@@ -143,3 +143,12 @@ cargo test --locked -p chocolatemusic --lib silent_formats_round_trip -- --ignor
 ## 许可与第三方组件
 
 项目源码采用 [MIT 许可证](LICENSE)。[Bootstrap Icons](desktop/assets/bootstrap-icons/LICENSE) 保留原作者许可。播放内核及其依赖遵循各自的许可证，详见 [第三方说明](docs/THIRD_PARTY.md)。账号、可用音质、播放和下载权限取决于相应音乐服务。请勿在问题反馈、截图或日志中公开登录凭据。
+
+## 常见问题
+
+- **检查不到新版本**　确认当前使用的是 v1.1.0 或更新的 Windows 便携版，并检查 [版本接口](https://api.github.com/repos/XJinHui/ChocolateMusic_Rust/releases/latest) 是否能打开。调试版不会自动替换自身。
+- **镜像速度慢**　镜像由第三方运营，各地区速度可能不同。下载失败后播放器会改用官方直连。下次可在设置中切回「GitHub 直连」。
+- **没有声音**　请完整解压便携包，确认播放器旁有对应版本的 `libmpv-2.dll`。只下载源码无法直接启动播放器。
+- **本地封面没有更新**　外部修改音乐文件后，在「本地下载」中点击「重新扫描」。若歌曲缺少封面和可用网络地址，会显示默认图。
+
+报告问题时请附上应用版本、Windows 版本、配色、复现步骤和已脱敏的错误信息。开发者可以使用 [窗口截图脚本](tool/screenshot_window.ps1) 保存当前播放器窗口区域。脚本会将窗口带到前台，分享前请检查图片中是否包含个人信息。
