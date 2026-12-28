@@ -97,7 +97,7 @@ impl MusicView {
             .child(
                 heading("未登录")
                     .text_size(px(20.))
-                    .text_color(rgb(COLOR.normal)),
+                    .text_color(rgb(palette().normal)),
             )
             .child(muted(description))
             .child(
@@ -107,7 +107,7 @@ impl MusicView {
                     .px_6()
                     .rounded_full()
                     .bg(selected())
-                    .text_color(rgb(COLOR.normal))
+                    .text_color(rgb(palette().normal))
                     .on_click(tap(cx, Self::open_login)),
             )
             .into_any_element()
@@ -126,7 +126,11 @@ impl MusicView {
             },
             20.,
         )
-        .text_color(rgb(if liked { RED } else { COLOR.icon }))
+        .text_color(rgb(if liked {
+            palette().heart
+        } else {
+            palette().icon
+        }))
         .on_click(tap(cx, move |v, cx| v.favorite(song.clone(), cx)))
     }
 
@@ -137,7 +141,7 @@ impl MusicView {
             .gap(px(5.))
             .cursor_pointer()
             .flex_shrink_0()
-            .text_color(rgb(COLOR.normal))
+            .text_color(rgb(palette().normal))
             .child(
                 div()
                     .rounded(px(side / 5.))
@@ -297,8 +301,8 @@ impl MusicView {
                             .child(div().flex_1())
                             .child(
                                 controls::control("refresh-section", "换一批", refresh, 30.)
-                                    .text_color(rgb(COLOR.icon))
-                                    .bg(rgb(WASH))
+                                    .text_color(rgb(palette().icon))
+                                    .bg(rgb(palette().panel))
                                     .rounded_full()
                                     .on_click(tap(cx, move |v, cx| v.refresh_section(title, cx))),
                             ),
@@ -324,8 +328,8 @@ impl MusicView {
                             .child(div().flex_1())
                             .child(
                                 controls::control("play-home", "播放", bi!("play", 20.), 30.)
-                                    .text_color(rgb(COLOR.icon))
-                                    .bg(rgb(WASH))
+                                    .text_color(rgb(palette().icon))
+                                    .bg(rgb(palette().panel))
                                     .rounded_full()
                                     .on_click(tap(cx, |v, cx| v.select(0, cx))),
                             ),
@@ -343,7 +347,7 @@ impl MusicView {
                                 .gap(px(10.))
                                 .rounded(px(16.))
                                 .cursor_pointer()
-                                .hover(|s| s.bg(rgb(WASH)))
+                                .hover(|s| s.bg(rgb(palette().panel)))
                                 .child(cover(&m.cover, 60., false))
                                 .child(
                                     column()
@@ -446,13 +450,17 @@ impl MusicView {
                 .truncate()
                 .text_size(px(18.))
                 .font_weight(FontWeight::BOLD)
-                .text_color(rgb(if current { BLUE } else { INK }))
+                .text_color(rgb(if current {
+                    palette().accent[0]
+                } else {
+                    palette().music_name
+                }))
                 .child(track.name.clone()),
         );
         song = song.child(
             muted(track.singer.clone())
                 .text_size(px(16.))
-                .when(current, |s| s.text_color(rgb(BLUE))),
+                .when(current, |s| s.text_color(rgb(palette().accent[0]))),
         );
         let album = muted(track.album.clone())
             .w(px(200.))
@@ -467,10 +475,10 @@ impl MusicView {
             .w(px(20.))
             .mr(px(15.))
             .justify_center()
-            .text_color(rgb(SOFT))
+            .text_color(rgb(palette().secondary))
             .text_size(px(16.));
         let idx = if current {
-            idx.child(bi!("play-fill", 25.).text_color(rgb(BLUE)))
+            idx.child(bi!("play-fill", 25.).text_color(rgb(palette().accent[0])))
         } else {
             idx.child(number.to_string())
         };
@@ -487,7 +495,7 @@ impl MusicView {
                     .w_full()
                     .rounded(px(16.))
                     .cursor_pointer()
-                    .hover(|s| s.bg(rgb(WASH)))
+                    .hover(|s| s.bg(rgb(palette().panel)))
                     .child(idx)
                     .child(cover(&track.cover, 60., false))
                     .child(song)
@@ -564,11 +572,11 @@ impl MusicView {
             .rounded_full()
             .cursor_pointer()
             .flex_shrink_0()
-            .bg(rgb(COLOR.disabled))
+            .bg(rgb(palette().disabled))
             .when(ready, |s| {
-                s.bg(rgb(COLOR.play_all)).hover(|s| s.opacity(0.95))
+                s.bg(rgb(palette().play_all)).hover(|s| s.opacity(0.95))
             })
-            .text_color(rgb(COLOR.white))
+            .text_color(rgb(palette().white))
             .text_size(px(18.))
             .child(bi!("play-fill", 20.))
             .child("播放")
@@ -591,7 +599,7 @@ impl MusicView {
                     row()
                         .gap_1()
                         .text_size(px(18.))
-                        .text_color(rgb(SOFT))
+                        .text_color(rgb(palette().secondary))
                         .child(bi!("music-note", 18.))
                         .child(
                             self.filter_indices
@@ -627,7 +635,7 @@ impl MusicView {
                             .w(px(200.))
                             .h(px(30.))
                             .rounded_full()
-                            .bg(rgb(WASH))
+                            .bg(rgb(palette().panel))
                             .px_2()
                             .gap_2()
                             .child(bi!("search", 16.))
@@ -743,7 +751,7 @@ impl MusicView {
                                 return row()
                                     .flex_1()
                                     .justify_center()
-                                    .text_color(rgb(SOFT))
+                                    .text_color(rgb(palette().secondary))
                                     .child("无搜索结果")
                                     .into_any_element();
                             }

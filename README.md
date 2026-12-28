@@ -9,9 +9,17 @@
 
 ## 安装与升级
 
-1. 打开 [GitHub Releases](https://github.com/XJinHui/ChocolateMusic_Rust/releases/latest)，下载 Windows x64 便携包。文件名以 `-modern.zip` 结尾的是蓝紫版，另一个 ZIP 是原版灰白蓝。GitHub 自动生成的 Source code 仅供开发使用。
-2. 把 ZIP 完整解压到自己可写的目录，保持 `chocolatemusic.exe` 和 `libmpv-2.dll` 在一起，双击程序启动。
-3. 从 v1.0.x 升级时请先退出旧版，备份并保留 `data/` 和 `Music/`。将新版文件解压至原目录。自 v1.1.0 起可以在应用内更新。
+在 [GitHub Releases](https://github.com/XJinHui/ChocolateMusic_Rust/releases/latest) 下载适合自己的 Windows x64 版本。所有版本均可在 **设置 → 界面配色** 中随时切换原版灰白蓝与蓝紫。
+
+- **安装版**　下载以 `-setup.exe` 结尾的文件，运行安装向导。默认安装到 `%LOCALAPPDATA%\Programs\ChocolateMusic`，仅为当前用户安装，可选择创建桌面快捷方式。通过 Windows 的「已安装的应用」卸载时，会保留歌曲和个人设置。
+- **便携版**　完整解压 ZIP 到自己可写的目录，保持 `chocolatemusic.exe` 和 `libmpv-2.dll` 在一起，双击程序启动。两个 ZIP 仅首次使用时的默认配色不同。
+- **已有用户**　同版本重新打包不会触发自动更新。请先退出播放器并备份 `data/` 和 `Music/`，再将新 ZIP 解压至原目录，或将安装目录选为原播放器目录。换目录时可将旧版的这两个目录复制到新目录。
+
+## 界面配色
+
+点击右上角齿轮，在设置页顶部选择配色。更改立即应用到整个窗口，保存在 `data/setting.json` 的 `colorScheme` 字段中。重启和更新后仍保留选择。
+
+![同一窗口内切换两套配色](docs/images/appearance.png)
 
 ## 自动更新与镜像
 
@@ -21,7 +29,7 @@
 
 | 方式 | 行为 |
 | --- | --- |
-| 自动更新，默认 | 便携版启动约 6 秒后检查，持续运行时每 24 小时检查一次。发现匹配的稳定版后下载，正常退出时安装，也可以选择立即重启。 |
+| 自动更新，默认 | 安装版和便携版启动约 6 秒后检查，持续运行时每 24 小时检查一次。发现匹配的稳定版后下载，正常退出时安装，也可以选择立即重启。 |
 | 仅提醒 | 自动检查，发现新版本时提醒。点击「下载更新」后才会下载。 |
 | 手动检查 | 只在点击「检查更新」时连接版本服务。 |
 
@@ -41,7 +49,7 @@ cargo run --locked
 
 桌面应用是工作区的默认成员。运行时无需 Node.js、pnpm、Vite 或 WebView。播放需要 libmpv。在 Windows 上将 `libmpv-2.dll` 放在 `desktop/libmpv/`，构建脚本会把它复制到可执行文件旁边。动态库不进入版本库，缺少时仍可以启动界面。
 
-## 选择配色
+## 配色开发与构建
 
 两套配色共用同一套页面、交互、动画和填充图标。
 
@@ -50,7 +58,7 @@ cargo run --locked
 | 原版灰白蓝，默认 | `cargo run --locked` | `./tool/build_portable.ps1` |
 | 当前蓝紫版 | `cargo run --locked --features modern` | `./tool/build_portable.ps1 -Modern` |
 
-要长期切换默认配色，在 [desktop/src/ui/theme.rs](desktop/src/ui/theme.rs) 将 `pub const DEFAULT: Palette = ORIGINAL;` 中的 `ORIGINAL` 改成 `MODERN`，再重新编译。修改 `ORIGINAL` 或 `MODERN` 内对应字段即可自定义颜色。颜色写作 `0xRRGGBB`，渐变填写两个颜色值，两者相同时显示纯色。蓝紫版通过 `..ORIGINAL` 继承未单独设置的颜色。
+构建选项只决定没有保存配色时的默认值。两套颜色集中在 [desktop/src/ui/theme.rs](desktop/src/ui/theme.rs) 的 `ORIGINAL` 和 `MODERN`。颜色写作 `0xRRGGBB`，渐变填写两个颜色值，两者相同时显示纯色。蓝紫版通过 `..ORIGINAL` 继承未单独设置的颜色。
 
 ## 操作
 
@@ -84,6 +92,8 @@ Windows 便携版需要把 `target/release/chocolatemusic.exe` 和 `target/relea
 ./tool/build_portable.ps1
 ```
 
+制作 Windows x64 安装程序需要 Inno Setup 6.5 或更高版本。使用 PowerShell 7 执行 `./tool/build_installer.ps1`，脚本会先构建播放器，再生成带中英文向导的安装程序。可通过 `-Compiler` 指定 ISCC.exe 路径。
+
 发布新版本的文件命名、校验与测试步骤见 [发布指南](docs/RELEASING.md)。
 
 ## 旧版数据
@@ -92,7 +102,7 @@ Windows 便携版需要把 `target/release/chocolatemusic.exe` 和 `target/relea
 
 | 文件 | 用途 |
 | --- | --- |
-| `data/setting.json` | 播放模式、音量、音质、下载目录、更新和镜像偏好 |
+| `data/setting.json` | 配色、播放模式、音量、音质、下载目录、更新和镜像偏好 |
 | `data/accountData.json` | 账号和登录状态 |
 | `data/playback-state.json` | 上次播放的曲目与列表信息 |
 | `data/recommendListDate.json` | 分音乐源保存的推荐内容 |
@@ -146,7 +156,7 @@ cargo test --locked -p chocolatemusic --lib silent_formats_round_trip -- --ignor
 
 ## 常见问题
 
-- **检查不到新版本**　确认当前使用的是 v1.1.0 或更新的 Windows 便携版，并检查 [版本接口](https://api.github.com/repos/XJinHui/ChocolateMusic_Rust/releases/latest) 是否能打开。调试版不会自动替换自身。
+- **检查不到新版本**　确认当前使用的是 v1.1.0 或更新的 Windows 正式版，并检查 [版本接口](https://api.github.com/repos/XJinHui/ChocolateMusic_Rust/releases/latest) 是否能打开。调试版不会自动替换自身。
 - **镜像速度慢**　镜像由第三方运营，各地区速度可能不同。下载失败后播放器会改用官方直连。下次可在设置中切回「GitHub 直连」。
 - **没有声音**　请完整解压便携包，确认播放器旁有对应版本的 `libmpv-2.dll`。只下载源码无法直接启动播放器。
 - **本地封面没有更新**　外部修改音乐文件后，在「本地下载」中点击「重新扫描」。若歌曲缺少封面和可用网络地址，会显示默认图。

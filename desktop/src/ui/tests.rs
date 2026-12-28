@@ -71,6 +71,40 @@ fn test_state(temp: &tempfile::TempDir) -> Arc<AppState> {
 }
 
 #[gpui_kit::test]
+fn color_scheme_switches_immediately_and_survives_restart(cx: &mut TestAppContext) {
+    use super::ColorScheme::{Modern, Original};
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    let _entered = runtime.enter();
+    let temp = tempfile::tempdir().unwrap();
+    let app = test_state(&temp);
+    let (handle, view) = test_window(cx, app.clone());
+    let initial = app.config.setting();
+    assert_eq!(initial.color_scheme, None);
+    cx.update_window(handle.into(), |_, window, cx| {
+        view.update(cx, |v, cx| v.go(Page::Settings, cx));
+        window.render_frame(cx);
+        for (index, scheme) in [(1usize, Modern), (0, Original), (1, Modern)] {
+            window.click(("color-scheme", index), cx);
+            window.render_frame(cx);
+            assert_eq!(view.read(cx).page, Page::Settings);
+            assert_eq!(super::palette().accent, super::palette_for(scheme).accent);
+            let mut expected = initial.clone();
+            expected.color_scheme = Some(scheme);
+            assert_eq!(app.config.setting(), expected);
+        }
+    })
+    .unwrap();
+    super::apply_scheme(Some(Original));
+    let (second, restored) = test_window(cx, test_state(&temp));
+    cx.update_window(second.into(), |_, window, cx| {
+        window.render_frame(cx);
+        assert_eq!(restored.read(cx).settings.color_scheme, Some(Modern));
+        assert_eq!(super::palette().accent, super::MODERN.accent);
+    })
+    .unwrap();
+}
+
+#[gpui_kit::test]
 fn update_policy_and_mirror_are_saved(cx: &mut TestAppContext) {
     use chocolatemusic_lib::config::setting::{DownloadMirror, UpdateMode};
     let runtime = tokio::runtime::Runtime::new().unwrap();
@@ -758,6 +792,22 @@ fn render_native_pages() {
                                 image.dimensions()
                             );
                             image.save(output.join(format!("{name}.png"))).unwrap();
+                            if name == "settings" {
+                                let initial =
+                                    usize::from(super::DEFAULT == super::ColorScheme::Modern);
+                                window.click(("color-scheme", 1 - initial), cx);
+                                window.render_frame(cx);
+                                let switched = window.render_to_image().unwrap();
+                                switched.save(output.join("theme-switched.png")).unwrap();
+                                // 左侧栏远离设置卡片，验证整窗同步重绘。
+                                let x = image.width() / 8;
+                                let y = image.height() * 35 / 100;
+                                assert_ne!(image.get_pixel(x, y), switched.get_pixel(x, y));
+                                window.click(("color-scheme", initial), cx);
+                                window.render_frame(cx);
+                                let restored = window.render_to_image().unwrap();
+                                assert_eq!(image.get_pixel(x, y), restored.get_pixel(x, y));
+                            }
                             if name == "lyrics" {
                                 assert_smooth_progress_tip(window, &image);
                                 view.update(cx, |v, cx| v.clear_queue(cx));

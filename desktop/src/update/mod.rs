@@ -194,7 +194,7 @@ pub async fn prepare(
     progress: impl Fn(u8),
 ) -> Result<Prepared, String> {
     if !can_install() {
-        return Err("请在 Windows 便携版中安装更新".into());
+        return Err("请在 Windows 正式版中安装更新".into());
     }
     let exe = std::env::current_exe().map_err(|_| "无法定位安装目录")?;
     let staging = tempfile::Builder::new()

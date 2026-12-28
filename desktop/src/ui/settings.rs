@@ -22,9 +22,9 @@ impl PathEditor {
 fn panel() -> Div {
     column()
         .rounded(px(28.))
-        .bg(rgb(COLOR.background))
+        .bg(rgb(palette().background))
         .border_1()
-        .border_color(rgb(COLOR.divider))
+        .border_color(rgb(palette().divider))
         .flex_shrink_0()
         .shadow_sm()
 }
@@ -36,11 +36,11 @@ fn path_action(id: &'static str, label: &'static str, icon: Icon, primary: bool)
         .px(px(14.))
         .gap(px(6.))
         .rounded(px(16.))
-        .bg(rgb(WASH))
-        .text_color(rgb(COLOR.text))
+        .bg(rgb(palette().panel))
+        .text_color(rgb(palette().text))
         .text_size(px(14.))
         .cursor_pointer()
-        .when(primary, |s| s.bg(accent()).text_color(rgb(COLOR.white)))
+        .when(primary, |s| s.bg(accent()).text_color(rgb(palette().white)))
         .hover(|s| s.opacity(0.78))
         .child(icon)
         .child(label)
@@ -57,8 +57,8 @@ fn head(icon: Icon, title: &'static str, desc: &'static str) -> Div {
                 .size(px(38.))
                 .rounded(px(12.))
                 .justify_center()
-                .bg(rgb(ICE))
-                .child(icon.text_color(rgb(BLUE))),
+                .bg(rgb(palette().selection))
+                .child(icon.text_color(rgb(palette().accent[0]))),
         )
         .child(
             column()
@@ -71,7 +71,11 @@ fn head(icon: Icon, title: &'static str, desc: &'static str) -> Div {
                         .text_size(px(16.))
                         .child(title),
                 )
-                .child(muted(desc).text_size(px(12.5)).text_color(rgb(COLOR.muted))),
+                .child(
+                    muted(desc)
+                        .text_size(px(12.5))
+                        .text_color(rgb(palette().muted)),
+                ),
         )
 }
 
@@ -90,6 +94,76 @@ const DETAILS: [[&str; 3]; 2] = [
 ];
 
 impl MusicView {
+    fn set_scheme(&mut self, scheme: ColorScheme, cx: &mut Context<Self>) {
+        if self.settings.color_scheme == Some(scheme) {
+            return;
+        }
+        let mut next = self.settings.clone();
+        next.color_scheme = Some(scheme);
+        match setting::setting_update(&self.app, next) {
+            Ok(saved) => {
+                self.settings = saved;
+                apply_scheme(self.settings.color_scheme);
+                cx.notify();
+            }
+            Err(error) => self.notice(error, cx),
+        }
+    }
+
+    fn appearance(&self, cx: &Context<Self>) -> Div {
+        let current = self.settings.color_scheme.unwrap_or(DEFAULT);
+        let choices = [
+            (ColorScheme::Original, "原版灰白蓝"),
+            (ColorScheme::Modern, "蓝紫"),
+        ];
+        panel().child(
+            head(bi!("palette", 19.), "界面配色", "切换后立即生效").children(
+                choices.into_iter().enumerate().map(|(i, (scheme, title))| {
+                    let colors = palette_for(scheme);
+                    let active = current == scheme;
+                    row()
+                        .id(("color-scheme", i))
+                        .test_support()
+                        .w(px(158.))
+                        .h(px(46.))
+                        .px(px(12.))
+                        .gap(px(9.))
+                        .rounded(px(15.))
+                        .border_1()
+                        .border_color(rgb(palette().divider))
+                        .text_size(px(14.))
+                        .font_weight(FontWeight::MEDIUM)
+                        .cursor_pointer()
+                        .when(active, |s| {
+                            s.bg(selected())
+                                .border_color(rgb(palette().selection_line))
+                                .text_color(rgb(palette().accent[0]))
+                        })
+                        .hover(|s| s.border_color(rgb(palette().accent[0])))
+                        .child(
+                            row().children(
+                                [colors.track, colors.progress, colors.accent[1]]
+                                    .into_iter()
+                                    .enumerate()
+                                    .map(|(index, color)| {
+                                        div()
+                                            .size(px(16.))
+                                            .rounded_full()
+                                            .border_1()
+                                            .border_color(rgb(palette().background))
+                                            .bg(rgb(color))
+                                            .when(index > 0, |s| s.ml(px(-6.)))
+                                    }),
+                            ),
+                        )
+                        .child(div().flex_1().child(title))
+                        .when(active, |s| s.child(bi!("check-lg", 15.)))
+                        .on_click(tap(cx, move |view, cx| view.set_scheme(scheme, cx)))
+                }),
+            ),
+        )
+    }
+
     fn quality(&self, n: usize, window: &Window, cx: &Context<Self>) -> AnyElement {
         let (title, desc, icon, tier) = if n == 0 {
             (
@@ -114,8 +188,8 @@ impl MusicView {
             .child(
                 div()
                     .rounded(px(12.))
-                    .bg(rgb(ICE))
-                    .text_color(rgb(BLUE))
+                    .bg(rgb(palette().selection))
+                    .text_color(rgb(palette().accent[0]))
                     .px(px(11.))
                     .py(px(5.))
                     .text_size(px(12.))
@@ -124,7 +198,7 @@ impl MusicView {
             .child(
                 bi!("chevron-down", 15.)
                     .rotate(radians(t * std::f32::consts::PI))
-                    .text_color(rgb(COLOR.muted)),
+                    .text_color(rgb(palette().muted)),
             )
             .on_click(tap(cx, move |v, cx| {
                 let value = if v.motion.settings[n].open() { 0. } else { 1. };
@@ -137,7 +211,7 @@ impl MusicView {
                 .h(px(253.))
                 .flex_shrink_0()
                 .px(px(14.))
-                .child(div().h_px().bg(rgb(COLOR.divider)).mb(px(10.)));
+                .child(div().h_px().bg(rgb(palette().divider)).mb(px(10.)));
             for (i, label) in LABELS.iter().copied().enumerate() {
                 let active = i == tier as usize;
                 let mark = row()
@@ -145,11 +219,11 @@ impl MusicView {
                     .justify_center()
                     .rounded_full()
                     .border_1()
-                    .border_color(rgb(COLOR.outline))
+                    .border_color(rgb(palette().outline))
                     .when(active, |s| {
-                        s.bg(rgb(BLUE))
-                            .border_color(rgb(BLUE))
-                            .child(bi!("check-lg", 14.).text_color(rgb(COLOR.white)))
+                        s.bg(rgb(palette().accent[0]))
+                            .border_color(rgb(palette().accent[0]))
+                            .child(bi!("check-lg", 14.).text_color(rgb(palette().white)))
                     });
                 let option = row()
                     .id(("quality-option", n * 3 + i))
@@ -164,11 +238,11 @@ impl MusicView {
                     .border_1()
                     .border_color(transparent_black())
                     .when(active, |s| {
-                        s.bg(rgb(COLOR.selection))
-                            .border_color(rgb(COLOR.selection_line))
-                            .text_color(rgb(BLUE))
+                        s.bg(rgb(palette().selection))
+                            .border_color(rgb(palette().selection_line))
+                            .text_color(rgb(palette().accent[0]))
                     })
-                    .when(!active, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
+                    .when(!active, |s| s.hover(|s| s.bg(rgb(palette().floating))))
                     .child(
                         column()
                             .flex_1()
@@ -176,7 +250,7 @@ impl MusicView {
                             .child(div().font_weight(FontWeight::SEMIBOLD).child(label))
                             .child(
                                 muted(DETAILS[n][i])
-                                    .text_color(rgb(COLOR.muted))
+                                    .text_color(rgb(palette().muted))
                                     .text_size(px(12.5)),
                             ),
                     )
@@ -285,10 +359,10 @@ impl MusicView {
             .h(px(48.))
             .rounded(px(16.))
             .border_1()
-            .border_color(rgb(COLOR.outline))
+            .border_color(rgb(palette().outline))
             .px_4()
             .gap(px(10.))
-            .child(bi!("folder2-open", 16.).text_color(rgb(COLOR.muted)));
+            .child(bi!("folder2-open", 16.).text_color(rgb(palette().muted)));
         let mut actions = row().gap(px(12.)).flex_shrink_0();
         if editing {
             path = path.child(
@@ -324,8 +398,8 @@ impl MusicView {
                 .when(default, |s| {
                     s.child(
                         muted("默认")
-                            .text_color(rgb(BLUE))
-                            .bg(rgb(ICE))
+                            .text_color(rgb(palette().accent[0]))
+                            .bg(rgb(palette().selection))
                             .rounded(px(10.))
                             .px_2(),
                     )
@@ -370,10 +444,10 @@ impl MusicView {
                 .child(actions)
         };
         panel().child(head(bi!("folder",18.),"下载地址","歌曲文件的保存位置"))
-            .child(div().h_px().bg(rgb(COLOR.divider)))
+            .child(div().h_px().bg(rgb(palette().divider)))
             .child(column().px(px(22.)).pt(px(16.)).pb(px(20.)).gap(px(10.)).child(controls)
-                .when_some(self.path_editor.error.as_ref(),|s,e|s.child(muted(e.clone()).text_color(rgb(RED))))
-                .child(div().text_size(px(12.5)).text_color(rgb(COLOR.muted)).child(if editing{
+                .when_some(self.path_editor.error.as_ref(),|s,e|s.child(muted(e.clone()).text_color(rgb(palette().heart))))
+                .child(div().text_size(px(12.5)).text_color(rgb(palette().muted)).child(if editing{
                     r"填绝对路径，例如 D:\Music；目录不存在时会自动创建。"
                 }else{"下载时将歌曲信息、封面和歌词写入音频文件，同时在 Lyric 目录保存独立的 .lrc 歌词。"})))
     }
@@ -392,18 +466,19 @@ impl MusicView {
             .pb(px(44.))
             .overflow_y_scroll()
             .gap(px(20.))
-            .text_color(rgb(COLOR.text))
+            .text_color(rgb(palette().text))
             .child(
                 column()
                     .gap(px(6.))
                     .mb_2()
                     .child(heading("设置").text_size(px(32.)))
                     .child(
-                        muted("调整播放、下载、存储与更新偏好")
-                            .text_color(rgb(COLOR.muted))
+                        muted("调整配色、播放、下载与更新偏好")
+                            .text_color(rgb(palette().muted))
                             .text_size(px(14.)),
                     ),
             )
+            .child(self.appearance(cx))
             .child(self.quality(0, w, cx))
             .child(self.quality(1, w, cx))
             .child(self.folder_card(w.viewport_size().width < px(890.), cx))

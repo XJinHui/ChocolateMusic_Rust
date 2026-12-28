@@ -120,7 +120,11 @@ impl MusicView {
                             .text_size(px(25. + selected * 5.))
                             .line_height(px(37.5 + selected * 7.5))
                             .font_weight(FontWeight::BOLD)
-                            .text_color(rgb(mix(COLOR.lyrics, COLOR.lyric_active, selected)))
+                            .text_color(rgb(mix(
+                                palette().lyrics,
+                                palette().lyric_active,
+                                selected,
+                            )))
                             .child(s.clone())
                             .on_click(tap(cx, move |v, cx| v.seek(time, cx))),
                     )
@@ -157,9 +161,9 @@ impl MusicView {
         let background = div()
             .absolute()
             .inset_0()
-            .bg(rgb(COLOR.overlay))
+            .bg(rgb(palette().overlay))
             .opacity(bg)
-            .when(blur.is_none(), |layer| layer.bg(rgb(COLOR.stage[3])))
+            .when(blur.is_none(), |layer| layer.bg(rgb(palette().stage[3])))
             .when_some(blur, |layer, b| {
                 layer.child(img(b).size_full().object_fit(ObjectFit::Cover).opacity(0.5))
             });
@@ -263,7 +267,7 @@ impl MusicView {
                     .left_0()
                     .size_full()
                     .opacity(content)
-                    .text_color(rgb(COLOR.white))
+                    .text_color(rgb(palette().white))
                     .child(under)
                     .child(text)
                     .child(bar),

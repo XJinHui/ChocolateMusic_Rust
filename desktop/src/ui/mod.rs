@@ -149,6 +149,7 @@ impl MusicView {
         cx: &mut Context<Self>,
     ) -> Self {
         let settings = setting::setting_get(&app);
+        apply_scheme(settings.color_scheme);
         let focus = cx.focus_handle();
         focus.focus(window, cx);
         let query = input("搜索", window, cx);

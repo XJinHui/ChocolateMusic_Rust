@@ -57,7 +57,7 @@ fn choices<T: Copy + PartialEq + 'static>(
                 .flex_1()
                 .p(px(4.))
                 .rounded(px(15.))
-                .bg(rgb(WASH))
+                .bg(rgb(palette().panel))
                 .children(options.into_iter().enumerate().map(|(i, (value, text))| {
                     row()
                         .id((group, i))
@@ -68,15 +68,15 @@ fn choices<T: Copy + PartialEq + 'static>(
                         .justify_center()
                         .rounded(px(12.))
                         .text_size(px(13.))
-                        .text_color(rgb(SOFT))
+                        .text_color(rgb(palette().secondary))
                         .when(current == value, |s| {
-                            s.bg(rgb(COLOR.background))
-                                .text_color(rgb(BLUE))
+                            s.bg(rgb(palette().background))
+                                .text_color(rgb(palette().accent[0]))
                                 .font_weight(FontWeight::SEMIBOLD)
                         })
                         .when(enabled, |s| {
                             s.cursor_pointer()
-                                .hover(|s| s.text_color(rgb(BLUE)))
+                                .hover(|s| s.text_color(rgb(palette().accent[0])))
                                 .on_click(tap(cx, move |v, cx| change(v, value, cx)))
                         })
                         .when(!enabled, |s| s.opacity(0.6))
@@ -233,7 +233,7 @@ impl MusicView {
         );
         panel()
             .child(header)
-            .child(div().h_px().bg(rgb(COLOR.divider)))
+            .child(div().h_px().bg(rgb(palette().divider)))
             .child(
                 column()
                     .px(px(22.))
@@ -249,9 +249,9 @@ impl MusicView {
                                     .text_size(px(14.))
                                     .text_color(rgb(
                                         if matches!(self.updates, Updates::Error(_)) {
-                                            RED
+                                            palette().heart
                                         } else {
-                                            INK
+                                            palette().music_name
                                         },
                                     )),
                             )
@@ -260,7 +260,7 @@ impl MusicView {
                                     .id("release-notes")
                                     .text_size(px(13.))
                                     .cursor_pointer()
-                                    .text_color(rgb(BLUE))
+                                    .text_color(rgb(palette().accent[0]))
                                     .child("版本记录")
                                     .on_click(tap(cx, |_, cx| cx.open_url(update::RELEASES))),
                             ),
@@ -272,13 +272,17 @@ impl MusicView {
                         },
                         |s, pct| {
                             s.child(
-                                div().rounded_full().h(px(5.)).bg(rgb(COLOR.track)).child(
-                                    div()
-                                        .h_full()
-                                        .w(relative(pct as f32 / 100.))
-                                        .rounded_full()
-                                        .bg(accent()),
-                                ),
+                                div()
+                                    .rounded_full()
+                                    .h(px(5.))
+                                    .bg(rgb(palette().track))
+                                    .child(
+                                        div()
+                                            .h_full()
+                                            .w(relative(pct as f32 / 100.))
+                                            .rounded_full()
+                                            .bg(accent()),
+                                    ),
                             )
                         },
                     )
@@ -331,7 +335,7 @@ impl MusicView {
                     .child(
                         div()
                             .text_size(px(12.5))
-                            .text_color(rgb(COLOR.muted))
+                            .text_color(rgb(palette().muted))
                             .child(
                                 "自动更新会在退出时安装。镜像仅用于下载更新包，校验值来自 GitHub。",
                             ),

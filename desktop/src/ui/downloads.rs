@@ -24,7 +24,7 @@ fn progress_bar(ratio: Option<f32>, cx: &App) -> AnyElement {
         .relative()
         .h(px(8.))
         .rounded_full()
-        .bg(rgb(COLOR.track));
+        .bg(rgb(palette().track));
     let fill = div().h_full().rounded_full().bg(accent());
     match ratio {
         Some(value) => rail
@@ -108,7 +108,7 @@ impl Download {
                         div()
                             .text_size(px(16.))
                             .font_weight(FontWeight::BOLD)
-                            .text_color(rgb(BLUE))
+                            .text_color(rgb(palette().accent[0]))
                             .child(label),
                     )
                     .when(progress.cancellable() && self.cancel.is_some(), |r| {
@@ -119,9 +119,9 @@ impl Download {
                                 .h(px(28.))
                                 .pl(px(10.))
                                 .text_size(px(14.))
-                                .text_color(rgb(SOFT))
+                                .text_color(rgb(palette().secondary))
                                 .cursor_pointer()
-                                .hover(|s| s.text_color(rgb(RED)))
+                                .hover(|s| s.text_color(rgb(palette().heart)))
                                 .child("取消下载")
                                 .on_click(tap(cx, |v, cx| {
                                     if let Some(task) = v.active_download.as_mut()

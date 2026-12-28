@@ -46,7 +46,7 @@ pub(in crate::ui) fn avatar(a: &accounts::AccountEntry, side: f32) -> AnyElement
         row()
             .size(px(side))
             .rounded_full()
-            .bg(rgb(COLOR.white))
+            .bg(rgb(palette().white))
             .justify_center()
             .child(mark(a.source, side * 0.7, None))
             .into_any_element()
@@ -63,7 +63,7 @@ fn record(source: SourceKind, color: u32) -> Div {
         .size(px(270.))
         .rounded_full()
         .justify_center()
-        .bg(rgb(COLOR.white))
+        .bg(rgb(palette().white))
         .shadow_lg();
     for size in [222., 182., 142.] {
         let inset = px((270. - size) * 0.5);
@@ -75,7 +75,7 @@ fn record(source: SourceKind, color: u32) -> Div {
                 .size(px(size))
                 .rounded_full()
                 .border_1()
-                .border_color(rgb(COLOR.text).opacity(0.08)),
+                .border_color(rgb(palette().text).opacity(0.08)),
         );
     }
     disc.child(
@@ -99,10 +99,10 @@ impl MusicView {
             .rounded(px(32.))
             .overflow_hidden()
             .flex_shrink_0()
-            .text_color(rgb(COLOR.white))
+            .text_color(rgb(palette().white))
             .shadow_md();
         let Some(a) = self.account.current.as_ref() else {
-            return surface.bg(rgb(COLOR.stage[3])).justify_center().child(
+            return surface.bg(rgb(palette().stage[3])).justify_center().child(
                 column()
                     .items_center()
                     .gap_2()
@@ -110,7 +110,7 @@ impl MusicView {
                     .child("登录音乐服务后，当前账号会显示在这里。"),
             );
         };
-        let color = COLOR.stage[a.source.as_index() as usize];
+        let color = palette().stage[a.source.as_index() as usize];
         let darker = (((color >> 16) * 82 / 100) << 16)
             | ((((color >> 8) & 255) * 82 / 100) << 8)
             | ((color & 255) * 82 / 100);
@@ -130,7 +130,7 @@ impl MusicView {
                     .child(
                         row()
                             .gap_2()
-                            .child(mark(a.source, 16., Some(COLOR.white)))
+                            .child(mark(a.source, 16., Some(palette().white)))
                             .child(format!("{} · 当前使用", label(a.source))),
                     )
                     .child(
@@ -155,7 +155,7 @@ impl MusicView {
                     .child(heading("账号管理").text_size(px(32.)))
                     .child(
                         muted("管理不同音乐服务中的聆听身份")
-                            .text_color(rgb(COLOR.muted))
+                            .text_color(rgb(palette().muted))
                             .text_size(px(14.)),
                     ),
             )
@@ -170,8 +170,8 @@ impl MusicView {
                     .cursor_pointer()
                     .rounded_full()
                     .border_1()
-                    .border_color(rgb(COLOR.outline))
-                    .hover(|s| s.bg(rgb(COLOR.floating)))
+                    .border_color(rgb(palette().outline))
+                    .hover(|s| s.bg(rgb(palette().floating)))
                     .child(bi!("plus", 16.))
                     .child("添加账号")
                     .on_click(tap(cx, Self::open_login)),
@@ -184,7 +184,7 @@ impl MusicView {
             .p_2()
             .rounded(px(24.))
             .shadow_sm()
-            .bg(rgb(COLOR.background));
+            .bg(rgb(palette().background));
         for source in SERVICES {
             let selected = source == self.provider;
             rail = rail.child(
@@ -201,17 +201,24 @@ impl MusicView {
                     .border_1()
                     .border_color(transparent_black())
                     .when(selected, |s| {
-                        s.bg(rgb(ICE))
-                            .border_color(rgb(COLOR.selection_line))
-                            .text_color(rgb(BLUE))
+                        s.bg(rgb(palette().selection))
+                            .border_color(rgb(palette().selection_line))
+                            .text_color(rgb(palette().accent[0]))
                     })
-                    .when(!selected, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
+                    .when(!selected, |s| s.hover(|s| s.bg(rgb(palette().floating))))
                     .when(
                         self.account
                             .current
                             .as_ref()
                             .is_some_and(|a| a.source == source),
-                        |s| s.child(div().size(px(7.)).rounded_full().bg(rgb(BLUE))),
+                        |s| {
+                            s.child(
+                                div()
+                                    .size(px(7.))
+                                    .rounded_full()
+                                    .bg(rgb(palette().accent[0])),
+                            )
+                        },
                     )
                     .child(mark(source, 20., None))
                     .child(label(source))
@@ -225,7 +232,7 @@ impl MusicView {
             .mt_5()
             .rounded(px(28.))
             .shadow_sm()
-            .bg(rgb(COLOR.background))
+            .bg(rgb(palette().background))
             .pb_2()
             .flex_shrink_0()
             .child(
@@ -242,7 +249,7 @@ impl MusicView {
                             .child(label(self.provider)),
                     ),
             )
-            .child(div().h_px().bg(rgb(COLOR.divider)));
+            .child(div().h_px().bg(rgb(palette().divider)));
         let mut rows = 0;
         for a in self
             .account
@@ -253,8 +260,13 @@ impl MusicView {
             let (src, index, name, active) =
                 (a.source, a.index as u32, a.nickname.clone(), a.current);
             if rows > 0 {
-                directory =
-                    directory.child(div().ml(px(86.)).mr(px(22.)).h_px().bg(rgb(COLOR.divider)));
+                directory = directory.child(
+                    div()
+                        .ml(px(86.))
+                        .mr(px(22.))
+                        .h_px()
+                        .bg(rgb(palette().divider)),
+                );
             }
             rows += 1;
             directory = directory.child(
@@ -268,12 +280,12 @@ impl MusicView {
                     .rounded(px(18.))
                     .cursor_pointer()
                     .when(active, |s| {
-                        s.bg(rgb(ICE))
+                        s.bg(rgb(palette().selection))
                             .border_1()
-                            .border_color(rgb(COLOR.selection_line))
-                            .text_color(rgb(BLUE))
+                            .border_color(rgb(palette().selection_line))
+                            .text_color(rgb(palette().accent[0]))
                     })
-                    .when(!active, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
+                    .when(!active, |s| s.hover(|s| s.bg(rgb(palette().floating))))
                     .child(avatar(a, 40.))
                     .child(
                         div()
@@ -293,7 +305,7 @@ impl MusicView {
                     })
                     .child(
                         controls::control("delete-account", "删除账号", bi!("trash3", 17.), 36.)
-                            .text_color(rgb(RED))
+                            .text_color(rgb(palette().heart))
                             .on_click(tap(cx, move |v, cx| {
                                 if !v.form.pending {
                                     v.confirm = Some(Confirm::Account(src, index, name.clone()));
@@ -340,7 +352,7 @@ impl MusicView {
             .px_2()
             .pt_5()
             .pb(px(44.))
-            .text_color(rgb(COLOR.text))
+            .text_color(rgb(palette().text))
             .child(header)
             .child(div().mt_7().flex_shrink_0().child(self.stage(w)))
             .child(
@@ -375,9 +387,13 @@ impl MusicView {
             .px_3()
             .flex_shrink_0()
             .rounded_full()
-            .bg(rgb(COLOR.background))
+            .bg(rgb(palette().background))
             .border_1()
-            .border_color(rgb(if focused { BLUE } else { COLOR.outline }))
+            .border_color(rgb(if focused {
+                palette().accent[0]
+            } else {
+                palette().outline
+            }))
             .child(
                 div().flex_1().min_w_0().child(
                     Input::new(field)
@@ -394,8 +410,12 @@ impl MusicView {
                     .px_1()
                     .text_size(px(16. - 4. * t))
                     .line_height(px(22.))
-                    .text_color(rgb(if t > 0.5 { BLUE } else { SOFT }))
-                    .bg(rgb(COLOR.background))
+                    .text_color(rgb(if t > 0.5 {
+                        palette().accent[0]
+                    } else {
+                        palette().secondary
+                    }))
+                    .bg(rgb(palette().background))
                     .cursor_text()
                     .child(label)
                     .on_mouse_down(MouseButton::Left, move |_, window, cx| {
@@ -412,7 +432,7 @@ impl MusicView {
             .w(px(280.))
             .h(px(54.))
             .justify_center()
-            .bg(rgb(WASH))
+            .bg(rgb(palette().panel))
             .rounded_full()
             .flex_shrink_0()
             .child(
@@ -437,7 +457,7 @@ impl MusicView {
                     .child(mark(
                         source,
                         20.,
-                        (source != f.source).then_some(COLOR.muted),
+                        (source != f.source).then_some(palette().muted),
                     ))
                     .tooltip(move |w, cx| {
                         component::tooltip::Tooltip::new(label(source)).build(w, cx)
@@ -478,7 +498,7 @@ impl MusicView {
                     .size(px(200.))
                     .justify_center()
                     .rounded(px(12.))
-                    .bg(rgb(WASH))
+                    .bg(rgb(palette().panel))
                     .child(f.qr_status.clone())
                     .into_any_element()
             };
@@ -500,7 +520,11 @@ impl MusicView {
                             .h(px(40.))
                             .cursor_pointer()
                             .text_size(px(14.))
-                            .text_color(rgb(if remaining > 0 { SOFT } else { BLUE }))
+                            .text_color(rgb(if remaining > 0 {
+                                palette().secondary
+                            } else {
+                                palette().accent[0]
+                            }))
                             .child(if remaining > 0 {
                                 format!("{remaining} 秒后重试")
                             } else {
@@ -537,10 +561,10 @@ impl MusicView {
                             .cursor_pointer()
                             .justify_center()
                             .border_1()
-                            .border_color(rgb(LINE))
-                            .text_color(rgb(COLOR.normal))
+                            .border_color(rgb(palette().border))
+                            .text_color(rgb(palette().normal))
                             .when(qr == f.qr_mode, |s| {
-                                s.bg(selected()).border_color(rgb(BLUE))
+                                s.bg(selected()).border_color(rgb(palette().accent[0]))
                             })
                             .child(if qr {
                                 bi!("qr-code-scan", 20.)

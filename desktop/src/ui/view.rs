@@ -17,9 +17,11 @@ fn nav(
         .cursor_pointer()
         .font_weight(FontWeight::SEMIBOLD)
         .text_size(px(16.))
-        .text_color(rgb(COLOR.normal))
-        .when(active, |s| s.bg(selected()).text_color(rgb(BLUE)))
-        .when(!active, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
+        .text_color(rgb(palette().normal))
+        .when(active, |s| {
+            s.bg(selected()).text_color(rgb(palette().accent[0]))
+        })
+        .when(!active, |s| s.hover(|s| s.bg(rgb(palette().floating))))
         .child(glyph)
         .child(name)
 }
@@ -31,15 +33,19 @@ fn circle(id: &'static str, glyph: Icon, dark: bool) -> Stateful<Div> {
         .size(px(30.))
         .rounded_full()
         .cursor_pointer()
-        .when(!dark, |s| s.bg(rgb(WASH)))
-        .text_color(rgb(if dark { COLOR.white } else { COLOR.icon }))
+        .when(!dark, |s| s.bg(rgb(palette().panel)))
+        .text_color(rgb(if dark {
+            palette().white
+        } else {
+            palette().icon
+        }))
         .hover(move |s| {
             if id == "close" {
-                s.bg(rgb(RED)).text_color(rgb(COLOR.white))
+                s.bg(rgb(palette().heart)).text_color(rgb(palette().white))
             } else if dark {
-                s.bg(rgb(WASH).opacity(0.33))
+                s.bg(rgb(palette().panel).opacity(0.33))
             } else {
-                s.bg(rgb(COLOR.floating))
+                s.bg(rgb(palette().floating))
             }
         })
         .child(glyph)
@@ -96,7 +102,7 @@ impl MusicView {
             .flex_shrink_0()
             .rounded(px(20.))
             .cursor_pointer()
-            .hover(|s| s.bg(rgb(COLOR.disabled)))
+            .hover(|s| s.bg(rgb(palette().disabled)))
             .on_click(tap(cx, |v, cx| {
                 if v.account.accounts.is_empty() {
                     v.open_login(cx)
@@ -151,9 +157,11 @@ impl MusicView {
                     .flex_shrink_0()
                     .rounded(px(14.))
                     .cursor_pointer()
-                    .text_color(rgb(COLOR.normal))
-                    .when(!active, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
-                    .when(active, |s| s.bg(selected()).text_color(rgb(BLUE)))
+                    .text_color(rgb(palette().normal))
+                    .when(!active, |s| s.hover(|s| s.bg(rgb(palette().floating))))
+                    .when(active, |s| {
+                        s.bg(selected()).text_color(rgb(palette().accent[0]))
+                    })
                     .child(cover(&p.cover, 40., false))
                     .child(
                         div()
@@ -222,7 +230,7 @@ impl MusicView {
             .w(px(200.))
             .h_full()
             .flex_shrink_0()
-            .bg(blend(175., COLOR.sidebar[0], COLOR.sidebar[1]))
+            .bg(blend(175., palette().sidebar[0], palette().sidebar[1]))
             .rounded(px(15.))
             .p(px(10.))
             .gap(px(10.))
@@ -233,7 +241,7 @@ impl MusicView {
                     .mt(px(30.))
                     .px(px(5.))
                     .justify_between()
-                    .text_color(rgb(COLOR.icon))
+                    .text_color(rgb(palette().icon))
                     .child(
                         div()
                             .text_size(px(18.))
@@ -264,13 +272,13 @@ impl MusicView {
                     .h_full()
                     .flex_1()
                     .min_w_0()
-                    .bg(rgb(WASH))
+                    .bg(rgb(palette().panel))
                     .rounded_full()
                     .pr(px(5.))
                     .child(
                         controls::control("search", "搜索", bi!("search", 16.), 30.)
                             .w(px(34.))
-                            .text_color(rgb(COLOR.icon))
+                            .text_color(rgb(palette().icon))
                             .on_click(tap(cx, Self::search)),
                     )
                     .child(
@@ -321,6 +329,7 @@ impl MusicView {
 
 impl Render for MusicView {
     fn render(&mut self, w: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        apply_scheme(self.settings.color_scheme);
         if !self.loaded && self.progress.read(cx).value().start() != 0. {
             self.progress.update(cx, |s, cx| s.set_value(0., w, cx));
         }
@@ -372,8 +381,8 @@ impl Render for MusicView {
         let mut root = row()
             .size_full()
             .relative()
-            .bg(rgb(COLOR.background))
-            .text_color(rgb(INK))
+            .bg(rgb(palette().background))
+            .text_color(rgb(palette().music_name))
             .text_size(px(15.))
             .track_focus(&self.focus)
             .on_key_down(cx.listener(|v, e: &KeyDownEvent, w, cx| {
@@ -446,15 +455,19 @@ impl Render for MusicView {
                             .px_4()
                             .gap(px(9.))
                             .shadow_md()
-                            .bg(rgb(COLOR.background))
+                            .bg(rgb(palette().background))
                             .border_1()
-                            .border_color(rgb(COLOR.outline))
+                            .border_color(rgb(palette().outline))
                             .child(
                                 row()
                                     .size(px(22.))
                                     .justify_center()
                                     .rounded_full()
-                                    .bg(rgb(if *ok { COLOR.success } else { RED }))
+                                    .bg(rgb(if *ok {
+                                        palette().success
+                                    } else {
+                                        palette().heart
+                                    }))
                                     .child(if *ok {
                                         bi!("check-lg", 14.)
                                     } else {
@@ -463,7 +476,7 @@ impl Render for MusicView {
                             )
                             .child(
                                 muted(msg.clone())
-                                    .text_color(rgb(COLOR.text))
+                                    .text_color(rgb(palette().text))
                                     .font_weight(FontWeight::BOLD),
                             ),
                     ),

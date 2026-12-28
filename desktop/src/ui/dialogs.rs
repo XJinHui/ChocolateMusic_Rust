@@ -27,7 +27,7 @@ fn scrim() -> Stateful<Div> {
         .inset_0()
         .justify_center()
         .occlude()
-        .bg(rgb(COLOR.overlay).opacity(0.54))
+        .bg(rgb(palette().overlay).opacity(0.54))
 }
 
 pub(super) fn large_dialog(
@@ -46,14 +46,14 @@ pub(super) fn large_dialog(
                 .h(px(500.))
                 .pt(px(48.))
                 .rounded(px(24.))
-                .bg(rgb(COLOR.background))
+                .bg(rgb(palette().background))
                 .border_1()
-                .border_color(rgb(LINE))
+                .border_color(rgb(palette().border))
                 .overflow_hidden()
                 .child(
                     heading(title)
                         .text_center()
-                        .text_color(rgb(COLOR.normal))
+                        .text_color(rgb(palette().normal))
                         .text_size(px(30.)),
                 )
                 .child(content)
@@ -63,7 +63,7 @@ pub(super) fn large_dialog(
                         .absolute()
                         .right(px(4.))
                         .top(px(4.))
-                        .text_color(rgb(COLOR.icon))
+                        .text_color(rgb(palette().icon))
                         .when(busy, |s| s.opacity(0.4))
                         .on_click(tap(cx, |v, cx| {
                             if v.login_open {
@@ -112,7 +112,7 @@ fn menu(
                 .w(px(160.))
                 .rounded(px(14.))
                 .occlude()
-                .bg(rgb(COLOR.background))
+                .bg(rgb(palette().background))
                 .shadow_md()
                 .children(items),
         )
@@ -134,8 +134,8 @@ fn item(
         .rounded_lg()
         .cursor_pointer()
         .text_size(px(14.))
-        .text_color(rgb(COLOR.normal))
-        .hover(|s| s.bg(rgb(COLOR.floating)))
+        .text_color(rgb(palette().normal))
+        .hover(|s| s.bg(rgb(palette().floating)))
         .child(icon)
         .child(label)
         .on_click(tap(cx, move |v, cx| {
@@ -323,9 +323,9 @@ impl MusicView {
                 column()
                     .w(px(360.))
                     .rounded(px(24.))
-                    .bg(rgb(COLOR.background))
+                    .bg(rgb(palette().background))
                     .border_1()
-                    .border_color(rgb(LINE))
+                    .border_color(rgb(palette().border))
                     .pt_4()
                     .px_6()
                     .pb_5()
@@ -349,7 +349,7 @@ impl MusicView {
                             .px_4()
                             .rounded_full()
                             .border_1()
-                            .border_color(rgb(BLUE))
+                            .border_color(rgb(palette().accent[0]))
                             .child(
                                 Input::new(&self.new_list)
                                     .id("new-name")
@@ -364,7 +364,7 @@ impl MusicView {
                             .mt_5()
                             .child(
                                 button("cancel", "取消", false)
-                                    .bg(rgb(COLOR.background))
+                                    .bg(rgb(palette().background))
                                     .h(px(44.))
                                     .flex_1()
                                     .rounded_full()
@@ -378,8 +378,8 @@ impl MusicView {
                                     .flex_1()
                                     .rounded_full()
                                     .justify_center()
-                                    .text_color(rgb(COLOR.white))
-                                    .bg(rgb(COLOR.disabled))
+                                    .text_color(rgb(palette().white))
+                                    .bg(rgb(palette().disabled))
                                     .when(enabled, |s| s.cursor_pointer().bg(accent()))
                                     .child(if busy {
                                         spinner()
@@ -418,7 +418,7 @@ impl MusicView {
                     .px(px(15.))
                     .rounded(px(14.))
                     .cursor_pointer()
-                    .hover(|s| s.bg(rgb(COLOR.floating)))
+                    .hover(|s| s.bg(rgb(palette().floating)))
                     .child(cover(&p.cover, 60., false))
                     .child(
                         div()
@@ -473,19 +473,21 @@ impl MusicView {
                     .px(px(15.))
                     .text_size(px(16.))
                     .font_weight(FontWeight::BOLD)
-                    .text_color(rgb(COLOR.normal))
+                    .text_color(rgb(palette().normal))
                     .child(div().flex_1().child(label))
                     .when(i as u8 == tier, |s| {
                         s.bg(selected())
-                            .text_color(rgb(BLUE))
+                            .text_color(rgb(palette().accent[0]))
                             .child(bi!("check", 16.))
                     })
                     .when(active.is_some() && i as u8 != tier, |s| {
-                        s.text_color(rgb(SOFT))
+                        s.text_color(rgb(palette().secondary))
                     })
                     .when(active.is_none(), |s| {
                         s.cursor_pointer()
-                            .when(i as u8 != tier, |s| s.hover(|s| s.bg(rgb(COLOR.floating))))
+                            .when(i as u8 != tier, |s| {
+                                s.hover(|s| s.bg(rgb(palette().floating)))
+                            })
                             .on_click(tap(cx, move |v, cx| {
                                 if let Some((_, q)) = &mut v.pending_download {
                                     *q = i as u8;
@@ -505,7 +507,7 @@ impl MusicView {
                 .rounded_full()
                 .gap_2()
                 .justify_center()
-                .text_color(rgb(COLOR.white))
+                .text_color(rgb(palette().white))
                 .text_size(px(18.))
                 .font_weight(FontWeight::BOLD)
                 .cursor_pointer()
@@ -548,7 +550,7 @@ impl MusicView {
                     .occlude()
                     .w(px(360.))
                     .rounded(px(24.))
-                    .bg(rgb(COLOR.background))
+                    .bg(rgb(palette().background))
                     .px_6()
                     .py_5()
                     .on_click(|_, _, cx| cx.stop_propagation())
@@ -563,7 +565,7 @@ impl MusicView {
                         div()
                             .mt_3()
                             .text_size(px(14.))
-                            .text_color(rgb(SOFT))
+                            .text_color(rgb(palette().secondary))
                             .child(message),
                     )
                     .child(
@@ -572,7 +574,7 @@ impl MusicView {
                             .mt_5()
                             .child(
                                 button("cancel", "取消", false)
-                                    .bg(rgb(COLOR.background))
+                                    .bg(rgb(palette().background))
                                     .rounded_full()
                                     .flex_1()
                                     .h(px(44.))
@@ -583,7 +585,7 @@ impl MusicView {
                             )
                             .child(
                                 button("delete", "删除", true)
-                                    .bg(rgb(RED))
+                                    .bg(rgb(palette().heart))
                                     .rounded_full()
                                     .flex_1()
                                     .h(px(44.))

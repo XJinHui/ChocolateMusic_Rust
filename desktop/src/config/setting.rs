@@ -12,6 +12,13 @@ use serde::{Deserialize, Serialize};
 /// 音质档位：0 标准 / 1 高品 / 2 无损
 pub const QUALITY_TIERS: u8 = 3;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ColorScheme {
+    Original,
+    Modern,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum UpdateMode {
@@ -54,6 +61,9 @@ pub struct Setting {
 
     /// 下载地址；**空串表示跟随默认目录**（exe 同级的 `Music/`）
     pub download_path: String,
+    /// 旧配置没有这个字段，首次启动沿用原安装包的配色。
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color_scheme: Option<ColorScheme>,
     #[serde(skip_serializing_if = "is_default")]
     pub update_mode: UpdateMode,
     #[serde(skip_serializing_if = "is_default")]
@@ -71,6 +81,7 @@ impl Default for Setting {
             quality_tier: 0,
             download_quality_tier: 0,
             download_path: String::new(),
+            color_scheme: None,
             update_mode: UpdateMode::default(),
             update_mirror: DownloadMirror::default(),
         }

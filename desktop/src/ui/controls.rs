@@ -10,11 +10,15 @@ pub(super) fn slider(
 ) -> AnyElement {
     let size = if large { 10. } else { 6. };
     let percent = state.read(cx).percentage().end;
-    let fill = if large { COLOR.white } else { TRACK };
-    let rail = if large {
-        rgb(COLOR.white).opacity(0.33)
+    let fill = if large {
+        palette().white
     } else {
-        rgb(COLOR.track)
+        palette().progress
+    };
+    let rail = if large {
+        rgb(palette().white).opacity(0.33)
+    } else {
+        rgb(palette().track)
     };
     Slider::new(state)
         .horizontal()
@@ -103,9 +107,9 @@ impl MusicView {
             .when(large, |s| s.w_full().justify_evenly())
             .when(!large, |s| s.gap(px(10.)))
             .text_color(rgb(if large {
-                COLOR.white
+                palette().white
             } else {
-                COLOR.playback_icon
+                palette().playback_icon
             }))
             .child(
                 control("mode", title, glyph, mode).on_click(tap(cx, |v, cx| {
@@ -223,7 +227,7 @@ impl MusicView {
         let right = row()
             .mt(px(45.))
             .mr(px(10.))
-            .text_color(rgb(COLOR.playback_icon))
+            .text_color(rgb(palette().playback_icon))
             .child(
                 control(
                     "heart",
@@ -235,7 +239,11 @@ impl MusicView {
                     },
                     20.,
                 )
-                .text_color(rgb(if liked { RED } else { COLOR.icon }))
+                .text_color(rgb(if liked {
+                    palette().heart
+                } else {
+                    palette().icon
+                }))
                 .on_click(tap(cx, |v, cx| {
                     if let Some(m) = v.queue.current().filter(|m| !is_local(m)) {
                         v.favorite(m.clone(), cx)
@@ -278,7 +286,7 @@ impl MusicView {
             .px(px(15.))
             .rounded(px(15.))
             .flex_shrink_0()
-            .bg(blend(110., COLOR.player[0], COLOR.player[1]))
+            .bg(blend(110., palette().player[0], palette().player[1]))
             .child(now)
             .child(center)
             .child(right)
@@ -300,7 +308,7 @@ impl MusicView {
             .w(px(350.))
             .h(relative(0.8))
             .rounded(px(15.))
-            .bg(rgb(COLOR.background))
+            .bg(rgb(palette().background))
             .shadow_lg()
             .px(px(10.))
             .occlude()
@@ -311,7 +319,7 @@ impl MusicView {
                     .gap(px(10.))
                     .text_size(px(16.))
                     .font_weight(FontWeight::BOLD)
-                    .child(bi!("music-note-list", 18.).text_color(rgb(SOFT)))
+                    .child(bi!("music-note-list", 18.).text_color(rgb(palette().secondary)))
                     .child("当前播放"),
             );
         if self.queue.tracks.is_empty() {
@@ -331,10 +339,12 @@ impl MusicView {
                                     .w(px(20.))
                                     .justify_center()
                                     .text_size(px(16.))
-                                    .text_color(rgb(SOFT))
+                                    .text_color(rgb(palette().secondary))
                                     .mr(px(15.));
                                 let idx = if active {
-                                    idx.child(bi!("play-fill", 25.).text_color(rgb(BLUE)))
+                                    idx.child(
+                                        bi!("play-fill", 25.).text_color(rgb(palette().accent[0])),
+                                    )
                                 } else {
                                     idx.child((i + 1).to_string())
                                 };
@@ -346,7 +356,7 @@ impl MusicView {
                                             .px(px(15.))
                                             .rounded(px(16.))
                                             .cursor_pointer()
-                                            .hover(|s| s.bg(rgb(WASH)))
+                                            .hover(|s| s.bg(rgb(palette().panel)))
                                             .child(idx)
                                             .child(cover(&m.cover, 60., false))
                                             .child(
@@ -360,9 +370,9 @@ impl MusicView {
                                                             .font_weight(FontWeight::BOLD)
                                                             .text_size(px(18.))
                                                             .text_color(rgb(if active {
-                                                                BLUE
+                                                                palette().accent[0]
                                                             } else {
-                                                                INK
+                                                                palette().music_name
                                                             }))
                                                             .child(m.name.clone()),
                                                     )
@@ -370,7 +380,9 @@ impl MusicView {
                                                         muted(m.singer.clone())
                                                             .text_size(px(16.))
                                                             .when(active, |s| {
-                                                                s.text_color(rgb(BLUE))
+                                                                s.text_color(rgb(
+                                                                    palette().accent[0]
+                                                                ))
                                                             }),
                                                     ),
                                             )
@@ -394,7 +406,7 @@ impl MusicView {
                     .absolute()
                     .inset_0()
                     .occlude()
-                    .bg(rgb(COLOR.overlay).opacity(t * 0.30))
+                    .bg(rgb(palette().overlay).opacity(t * 0.30))
                     .on_click(tap(cx, Self::close_queue)),
             )
             .child(panel)

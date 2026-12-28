@@ -1,5 +1,8 @@
-//! 修改 DEFAULT 即可选择配色。也可以用 cargo run --features modern 临时切换。
+//! 设置页选择的配色优先。未保存选择时，沿用对应安装包的默认配色。
 //! 颜色值为 0xRRGGBB。渐变由起止两个色值组成，两个值相等即为纯色。
+
+pub(super) use chocolatemusic_lib::config::setting::ColorScheme;
+use std::cell::Cell;
 
 #[derive(Clone, Copy)]
 pub struct Palette {
@@ -99,19 +102,28 @@ pub const MODERN: Palette = Palette {
     ..ORIGINAL
 };
 
-// 默认配色。把 ORIGINAL 改成 MODERN 即可将蓝紫版设为默认。
-pub const DEFAULT: Palette = ORIGINAL;
-pub const COLOR: Palette = if cfg!(feature = "modern") {
-    MODERN
+pub const DEFAULT: ColorScheme = if cfg!(feature = "modern") {
+    ColorScheme::Modern
 } else {
-    DEFAULT
+    ColorScheme::Original
 };
 
-pub const INK: u32 = COLOR.music_name;
-pub const SOFT: u32 = COLOR.secondary;
-pub const BLUE: u32 = COLOR.accent[0];
-pub const ICE: u32 = COLOR.selection;
-pub const WASH: u32 = COLOR.panel;
-pub const LINE: u32 = COLOR.border;
-pub const RED: u32 = COLOR.heart;
-pub const TRACK: u32 = COLOR.progress;
+pub const fn palette_for(scheme: ColorScheme) -> &'static Palette {
+    match scheme {
+        ColorScheme::Original => &ORIGINAL,
+        ColorScheme::Modern => &MODERN,
+    }
+}
+
+// GPUI 在 UI 线程上绘制。复用静态调色板，组件和悬停回调都使用当前选择。
+thread_local! {
+    static ACTIVE: Cell<&'static Palette> = const { Cell::new(palette_for(DEFAULT)) };
+}
+
+pub fn apply_scheme(scheme: Option<ColorScheme>) {
+    ACTIVE.set(palette_for(scheme.unwrap_or(DEFAULT)));
+}
+
+pub fn palette() -> &'static Palette {
+    ACTIVE.get()
+}

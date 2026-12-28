@@ -8,7 +8,7 @@ pub const TILE: f32 = 150.;
 /// 只在还有内容可滚动的一端显示原版的 24px 渐隐。
 pub fn edge_fade(scroll: &ScrollHandle, top: bool) -> Div {
     let offset = -scroll.offset().y;
-    let color = rgb(COLOR.background);
+    let color = rgb(palette().background);
     let edge = |angle: f32| {
         div()
             .absolute()
@@ -39,10 +39,10 @@ pub fn blend(angle: f32, from: u32, to: u32) -> Background {
 }
 
 pub fn accent() -> Background {
-    blend(120., COLOR.accent[0], COLOR.accent[1])
+    blend(120., palette().accent[0], palette().accent[1])
 }
 pub fn selected() -> Background {
-    blend(105., COLOR.selected[0], COLOR.selected[1])
+    blend(105., palette().selected[0], palette().selected[1])
 }
 
 pub fn row() -> Div {
@@ -54,7 +54,7 @@ pub fn column() -> Div {
 pub fn muted(text: impl Into<SharedString>) -> Div {
     div()
         .text_size(px(13.))
-        .text_color(rgb(SOFT))
+        .text_color(rgb(palette().secondary))
         .truncate()
         .child(text.into())
 }
@@ -90,13 +90,23 @@ pub fn button(
         .rounded(px(12.))
         .gap_2()
         .flex_shrink_0()
-        .bg(rgb(WASH))
+        .bg(rgb(palette().panel))
         .when(primary, |s| s.bg(accent()))
-        .text_color(rgb(if primary { COLOR.white } else { INK }))
+        .text_color(rgb(if primary {
+            palette().white
+        } else {
+            palette().music_name
+        }))
         .text_size(px(14.))
         .font_weight(FontWeight::MEDIUM)
         .cursor_pointer()
-        .hover(move |b| b.bg(rgb(if primary { BLUE } else { COLOR.floating })))
+        .hover(move |b| {
+            b.bg(rgb(if primary {
+                palette().accent[0]
+            } else {
+                palette().floating
+            }))
+        })
         .child(label.into())
 }
 
@@ -107,7 +117,11 @@ pub fn empty(title: impl Into<SharedString>, sub: impl Into<SharedString>) -> Di
         .justify_center()
         .gap_3()
         .px_5()
-        .child(div().text_color(rgb(SOFT)).child(bi!("disc", 44.)))
+        .child(
+            div()
+                .text_color(rgb(palette().secondary))
+                .child(bi!("disc", 44.)),
+        )
         .child(
             div()
                 .font_weight(FontWeight::SEMIBOLD)
@@ -210,15 +224,15 @@ pub fn section_title(name: &'static str, glyph: Glyph, home: bool) -> Div {
         .h(px(30.))
         .gap(px(10.))
         .text_size(px(20.))
-        .text_color(rgb(COLOR.normal))
+        .text_color(rgb(palette().normal))
         .flex_shrink_0()
         .child(
             row()
                 .size(px(30.))
                 .justify_center()
                 .rounded(px(8.))
-                .bg(rgb(WASH))
-                .text_color(rgb(COLOR.icon))
+                .bg(rgb(palette().panel))
+                .text_color(rgb(palette().icon))
                 .child(match glyph {
                     Glyph::Disc3 => bi!("disc", 20.),
                     Glyph::ListMusic => bi!("music-note-list", 20.),
@@ -228,8 +242,8 @@ pub fn section_title(name: &'static str, glyph: Glyph, home: bool) -> Div {
         );
     if home {
         title = title
-            .child(heading("为你推荐").text_color(rgb(COLOR.normal)))
-            .child(div().h(px(25.)).w_px().bg(rgb(COLOR.normal)));
+            .child(heading("为你推荐").text_color(rgb(palette().normal)))
+            .child(div().h(px(25.)).w_px().bg(rgb(palette().normal)));
     } else {
         title = title.font_weight(FontWeight::BOLD);
     }
@@ -243,7 +257,7 @@ pub fn tags() -> Div {
         .flex_shrink_0()
         .text_size(px(16.))
         .font_weight(FontWeight::BOLD)
-        .text_color(rgb(SOFT))
+        .text_color(rgb(palette().secondary))
         .child(div().w(px(20.)).text_center().child("#"))
         .child(div().flex_1().ml(px(85.)).child("歌曲"))
         .child(div().w(px(200.)).mr(px(15.)).child("专辑"))

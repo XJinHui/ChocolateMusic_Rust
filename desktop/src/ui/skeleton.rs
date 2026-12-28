@@ -7,7 +7,7 @@ fn bar(width: f32, height: f32) -> Skeleton {
         .rounded(px(6.))
         .w(px(width))
         .h(px(height))
-        .bg(blend(115., COLOR.skeleton[0], COLOR.skeleton[1]))
+        .bg(blend(115., palette().skeleton[0], palette().skeleton[1]))
 }
 
 fn media_strip(id: &'static str) -> AnyElement {
@@ -46,8 +46,8 @@ pub fn loading(layout: Layout) -> Div {
         .children([(0., 0.58), (0.58, 0.)].map(|(from, to)| {
             div().flex_1().h_full().bg(linear_gradient(
                 90.,
-                linear_color_stop(rgb(COLOR.background).opacity(from), 0.),
-                linear_color_stop(rgb(COLOR.background).opacity(to), 1.),
+                linear_color_stop(rgb(palette().background).opacity(from), 0.),
+                linear_color_stop(rgb(palette().background).opacity(to), 1.),
             ))
         }))
         .with_animation(
