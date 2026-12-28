@@ -1,0 +1,27 @@
+1 ICON "icons/icon.ico"
+
+#define QUOTE_VERSION_(n) #n
+#define QUOTE_VERSION(n) QUOTE_VERSION_(n)
+1 VERSIONINFO
+FILEVERSION CM_VERSION_NUM
+PRODUCTVERSION CM_VERSION_NUM
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "XJinHui"
+            VALUE "FileDescription", "Chocolate Music"
+            VALUE "FileVersion", QUOTE_VERSION(CM_VERSION)
+            VALUE "OriginalFilename", "chocolatemusic.exe"
+            VALUE "ProductName", "Chocolate Music"
+            VALUE "ProductVersion", QUOTE_VERSION(CM_VERSION)
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

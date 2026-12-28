@@ -1,0 +1,41 @@
+# ---------- Rust ----------
+/target
+**/*.rs.bk
+
+# 设备身份与登录凭据（含 dfid / token / cookie，切勿提交）
+kugou_identity.json
+netease_identity.json
+
+# 便携式数据目录（运行时在 exe 同级生成）
+/data/
+/Music/
+
+# 播放内核（15MB 的第三方动态库，按 mpv 自己的协议分发，不在本项目的 MIT 授权内）。
+# 与 Flutter 版一样**不进版本库** —— 从 https://github.com/mpv-player/mpv 的构建产物
+# 或 `mpv-dev` 包里取一份 `libmpv-2.dll` 放到这个目录即可（缺了也能编译，
+# 只是没有声音）。
+/desktop/libmpv/
+
+# ---------- 打包 ----------
+# 安装包 / 便携包的产物目录
+/dist/
+# 旧构建缓存，迁移后不再使用
+/.tauri-tools/
+
+# ---------- 本地环境及旧版前端缓存 ----------
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# ---------- IDE ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml

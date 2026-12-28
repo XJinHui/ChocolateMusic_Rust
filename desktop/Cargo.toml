@@ -1,0 +1,43 @@
+[package]
+name = "chocolatemusic"
+version = "1.1.0"
+description = "巧克力音乐桌面播放器"
+authors = ["XJH"]
+edition = "2024"
+license.workspace = true
+
+[lib]
+name = "chocolatemusic_lib"
+
+[features]
+modern = []
+
+[build-dependencies]
+embed-resource = "3"
+
+[dependencies]
+gpui-kit = "1.1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+directories = "6"
+base64 = "0.22"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+chocolate-core = { path = "../crates/core" }
+kugou = { path = "../crates/kugou" }
+netease = { path = "../crates/netease" }
+subsonic = { path = "../crates/subsonic" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs", "io-util", "time"] }
+async-trait = "0.1"
+rand = "0.8"
+libloading = "0.8"
+reqwest = { version = "0.12", features = ["stream"] }
+infer = "0.22.0"
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+lofty = "0.25.4"
+tempfile = "3"
+semver = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+gpui-kit = { version = "1.1", features = ["test-support"] }

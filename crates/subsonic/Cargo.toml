@@ -1,0 +1,32 @@
+[package]
+name = "subsonic"
+version = "0.1.0"
+edition = "2021"
+description = "Navidrome / Subsonic API 的本地 Rust 实现（由 Flutter 版 Navidrome.dart 移植）"
+license = "MIT"
+
+[dependencies]
+# 共享模型与音乐源抽象
+chocolate-core = { path = "../core" }
+
+reqwest = { version = "0.12", features = ["json", "gzip"] }
+serde_json = "1"
+
+# 认证：Subsonic 用 md5(密码 + 盐)
+md-5 = "0.10"
+hex = "0.4"
+# 盐值（六位随机数）与「推荐歌手」打散
+rand = "0.8"
+# 拼 URL 时对查询参数做百分号编码
+urlencoding = "2"
+
+# `CloudService` 的实现要写 `#[async_trait]`
+async-trait = "0.1"
+
+# 并发扇出：歌单详情 / 歌手专辑 / 批量歌曲详情在 Dart 那边都是 `Future.wait`，
+# 串行化会把 N 次往返变成 N 倍耗时（30 个歌单的账号启动尤其明显）
+futures = "0.3"
+
+[lib]
+name = "subsonic"
+path = "src/lib.rs"

@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Chocolate Music</title>
+  <defs>
+    <filter id="glow" x="-.5" y="-.5" width="2" height="2" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <path id="note" d="M491 204L558 181C564 262 629 253 694 324C780 416 733 532 665 574C753 431 666 369 596 359C576 356 564 365 564 387V635C564 727 546 775 516 804C469 856 385 865 332 811C283 761 288 676 345 631C382 602 422 597 461 607C482 613 491 600 491 581Z"/>
+    <clipPath id="silhouette">
+      <use xlink:href="#note"/>
+    </clipPath>
+    <path id="wrap" d="M491 347C481 460 629 523 564 692C574 570 437 534 491 347Z"/>
+    <path id="curl" d="M428 725C404 771 505 820 539 699A114 114 0 0 1 506.017 808.13C384.228 839.18 376.163 727.216 428 725Z"/>
+    <path id="curlEdge" d="M428 725C404 771 505 820 539 699C516 823 395 772 428 725Z" fill="url(#petalShine)"/>
+    <radialGradient id="pearl" gradientUnits="userSpaceOnUse" cx="428" cy="725" r="124">
+      <stop stop-color="#d7feff" stop-opacity=".56"/>
+      <stop offset=".26" stop-color="#93d7ff" stop-opacity=".26"/>
+      <stop offset=".65" stop-color="#d2edff" stop-opacity="0"/>
+      <stop offset=".83" stop-color="#9d9fff" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".85"/>
+    </radialGradient>
+    <path id="echo" d="M222 654C242 774 424 868 510 860C384 875 219 764 222 654Z" fill="url(#sweep)"/>
+    <path id="wisp" d="M545 211C586 254 748 274 768 472C733 287 588 287 545 211Z" fill="url(#flash)"/>
+
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="530" y1="193" x2="552" y2="803">
+      <stop stop-color="#e9fcff"/>
+      <stop offset=".15" stop-color="#97f7ff"/>
+      <stop offset=".29" stop-color="#91baff"/>
+      <stop offset=".47" stop-color="#575dd1"/>
+      <stop offset=".61" stop-color="#4b3daf"/>
+      <stop offset=".75" stop-color="#a9bfff"/>
+      <stop offset="1" stop-color="#e0f7ff"/>
+    </linearGradient>
+
+    <linearGradient id="rimLight" gradientUnits="userSpaceOnUse" x1="500" y1="197" x2="517" y2="665">
+      <stop stop-color="#ffffff" stop-opacity=".99"/>
+      <stop offset=".36" stop-color="#cfffff" stop-opacity=".7"/>
+      <stop offset=".7" stop-color="#e8edff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#feffff" stop-opacity=".94"/>
+    </linearGradient>
+
+    <linearGradient id="flag" gradientUnits="userSpaceOnUse" x1="602" y1="234" x2="686" y2="545">
+      <stop stop-color="#4accff"/>
+      <stop offset=".24" stop-color="#9ca7ff"/>
+      <stop offset=".48" stop-color="#b99eff"/>
+      <stop offset=".75" stop-color="#efe1ff"/>
+      <stop offset="1" stop-color="#827de9"/>
+    </linearGradient>
+
+    <linearGradient id="tip" gradientUnits="userSpaceOnUse" x1="570" y1="367" x2="728" y2="300">
+      <stop stop-color="#211f94"/>
+      <stop offset=".37" stop-color="#4986d7"/>
+      <stop offset=".79" stop-color="#ccc1ff"/>
+      <stop offset="1" stop-color="#e9faff"/>
+    </linearGradient>
+
+    <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="604" y1="320" x2="705" y2="508">
+      <stop stop-color="#f8ffff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#f5ffff" stop-opacity=".9"/>
+      <stop offset=".79" stop-color="#c0efff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#eae3ff" stop-opacity=".7"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="473" y1="382" x2="562" y2="659">
+      <stop stop-color="#3f75e2"/>
+      <stop offset=".21" stop-color="#2eb5ed"/>
+      <stop offset=".42" stop-color="#84edff"/>
+      <stop offset=".6" stop-color="#a6faff"/>
+      <stop offset=".79" stop-color="#40ceff"/>
+      <stop offset="1" stop-color="#394ce5"/>
+    </linearGradient>
+
+    <linearGradient id="layer" gradientUnits="userSpaceOnUse" x1="566" y1="392" x2="464" y2="547">
+      <stop stop-color="#ffffff" stop-opacity=".84"/>
+      <stop offset=".43" stop-color="#ffffff" stop-opacity=".65"/>
+      <stop offset=".7" stop-color="#a0ddff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#dfffff" stop-opacity=".39"/>
+    </linearGradient>
+
+    <linearGradient id="heel" gradientUnits="userSpaceOnUse" x1="428" y1="543" x2="433" y2="841">
+      <stop stop-color="#777bff" stop-opacity="0"/>
+      <stop offset=".17" stop-color="#8f9bff" stop-opacity=".68"/>
+      <stop offset=".28" stop-color="#d3efff"/>
+      <stop offset=".53" stop-color="#eefbff"/>
+      <stop offset=".89" stop-color="#f5fcff"/>
+      <stop offset="1" stop-color="#cfc1ff"/>
+    </linearGradient>
+
+    <linearGradient id="petal" gradientUnits="userSpaceOnUse" x1="420" y1="724" x2="525" y2="827">
+      <stop stop-color="#68a4ff"/>
+      <stop offset=".26" stop-color="#92eeff"/>
+      <stop offset=".53" stop-color="#ccfaff"/>
+      <stop offset=".83" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b1dfff"/>
+    </linearGradient>
+
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="420" y1="724" x2="525" y2="827">
+      <stop stop-color="#4057de"/>
+      <stop offset=".24" stop-color="#7378ef"/>
+      <stop offset=".48" stop-color="#c2baff"/>
+      <stop offset=".7" stop-color="#e4daff"/>
+      <stop offset="1" stop-color="#9ebdff"/>
+    </linearGradient>
+
+    <linearGradient id="petalShine" gradientUnits="userSpaceOnUse" x1="428" y1="715" x2="490" y2="826">
+      <stop stop-color="#ffffff" stop-opacity=".64"/>
+      <stop offset=".29" stop-color="#b5faff" stop-opacity=".72"/>
+      <stop offset=".59" stop-color="#e8edff" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".5"/>
+    </linearGradient>
+
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="236" y1="679" x2="494" y2="857">
+      <stop stop-color="#9cecff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#ffffff" stop-opacity=".78"/>
+      <stop offset=".72" stop-color="#d4e1ff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#b8cdff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="flash" gradientUnits="userSpaceOnUse" x1="563" y1="236" x2="774" y2="434">
+      <stop stop-color="#92dfff" stop-opacity="0"/>
+      <stop offset=".51" stop-color="#ffffff" stop-opacity=".61"/>
+      <stop offset=".79" stop-color="#c0d9ff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#85aaff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="486" y1="392" x2="559" y2="646">
+      <stop stop-color="#406484" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#4fa4ff" stop-opacity=".24"/>
+      <stop offset=".75" stop-color="#ffffff" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#c2c4ff" stop-opacity=".08"/>
+    </linearGradient>
+
+    <linearGradient id="flute" gradientUnits="userSpaceOnUse" x1="523" y1="335" x2="540" y2="640">
+      <stop stop-color="#cbecff" stop-opacity="0"/>
+      <stop offset=".37" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset=".51" stop-color="#bfaaff" stop-opacity=".12"/>
+      <stop offset=".73" stop-color="#8f7ada" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#959bff" stop-opacity=".39"/>
+    </linearGradient>
+
+    <linearGradient id="caustic" gradientUnits="userSpaceOnUse" x1="625" y1="258" x2="742" y2="515">
+      <stop stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset=".26" stop-color="#ffffff" stop-opacity=".97"/>
+      <stop offset=".49" stop-color="#cfafff" stop-opacity=".3"/>
+      <stop offset=".72" stop-color="#f4f0ff" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#99faff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="shadow" gradientUnits="userSpaceOnUse" x1="510" y1="510" x2="575" y2="678">
+      <stop stop-color="#4454a8" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#5e7deb" stop-opacity=".74"/>
+      <stop offset=".75" stop-color="#6751d8" stop-opacity=".87"/>
+      <stop offset="1" stop-color="#6882ee" stop-opacity=".42"/>
+    </linearGradient>
+
+    <linearGradient id="wrapEdge" gradientUnits="userSpaceOnUse" x1="497" y1="393" x2="572" y2="666">
+      <stop stop-color="#478dee" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#f2ffff" stop-opacity=".96"/>
+      <stop offset=".69" stop-color="#7aeaff" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#d4ffff" stop-opacity=".34"/>
+    </linearGradient>
+
+    <linearGradient id="swirl" gradientUnits="userSpaceOnUse" x1="326" y1="552" x2="464" y2="635">
+      <stop stop-color="#d7e9ff" stop-opacity="0"/>
+      <stop offset=".68" stop-color="#ebf6ff" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#d3eeff" stop-opacity=".04"/>
+    </linearGradient>
+
+    <clipPath id="appCorners">
+      <path d="M300 16H724C824 16 878 25 924 60Q947 77 964 100C999 146 1008 200 1008 300V724C1008 824 999 878 964 924Q947 947 924 964C878 999 824 1008 724 1008H300C200 1008 146 999 100 964Q77 947 60 924C25 878 16 824 16 724V300C16 200 25 146 60 100Q77 77 100 60C146 25 200 16 300 16Z"/>
+    </clipPath>
+  </defs>
+
+  <image id="AppBackground" width="1024px" height="1024px" clip-path="url(#appCorners)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAQACAIAAADwf7zUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAF8WlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDI1LTEyLTE0VDIxOjEyOjI0KzA4OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDI1LTEyLTE0VDIxOjEyOjI0KzA4OjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyNS0xMi0xNFQyMToxMjoyNCswODowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo5MmQzMmE3YS1lYzE2LTljNGQtYTU1MC0wMmU3Mjg0NmQ2NWYiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDowZTdhMzgxZC1lYTI3LTU0NGEtYjE4YS05OTcyYTIyNDgyZmYiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpmNGQ0ZDU2OC01NGY4LWE3NGYtYWUxNS02NGU3YmFhYmFmMDMiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIiBwaG90b3Nob3A6Q29sb3JNb2RlPSIzIiBwaG90b3Nob3A6SUNDUHJvZmlsZT0ic1JHQiBJRUM2MTk2Ni0yLjEiPiA8eG1wTU06SGlzdG9yeT4gPHJkZjpTZXE+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJjcmVhdGVkIiBzdEV2dDppbnN0YW5jZUlEPSJ4bXAuaWlkOmY0ZDRkNTY4LTU0ZjgtYTc0Zi1hZTE1LTY0ZTdiYWFiYWYwMyIgc3RFdnQ6d2hlbj0iMjAyNS0xMi0xNFQyMToxMjoyNCswODowMCIgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWRvYmUgUGhvdG9zaG9wIDIxLjAgKFdpbmRvd3MpIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDo5MmQzMmE3YS1lYzE2LTljNGQtYTU1MC0wMmU3Mjg0NmQ2NWYiIHN0RXZ0OndoZW49IjIwMjUtMTItMTRUMjE6MTI6MjQrMDg6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMS4wIChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz6J7w69AAATtElEQVR42u3X1XbVQABAUYpLseLuDi1UcHd3d3d3d7dvhst7w7qsDMlk9v6E83Yamhb+7AIAAKShwQAAAIABAAAADAAAAGAAAAAAAwAAABgAAADAAAAAAAYAAADIcwB+qAAAAAYAAAAwAAAAgAEAAAAMAAAAYAAAAAADAAAAGAAAAMAAAAAAdQ9AhwEAAAADAAAAGAAAAMAAAAAABgAAADAAAABAUQPwXQUAADAAAACAAQAAAAwAAABgAAAAAAMAAAAYAAAAwAAAAAAGAAAAMAAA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"/>
+
+  <g id="music" transform="translate(-49 -12) scale(1.085 1.015)">
+    <use xlink:href="#echo" opacity=".65"/>
+    <use xlink:href="#echo" filter="url(#glow)"/>
+    <use xlink:href="#wisp" opacity=".68"/>
+    <use xlink:href="#wisp" filter="url(#glow)"/>
+    <path fill="url(#swirl)" d="M306 542C365 594 434 605 493 634C433 632 348 593 306 542Z" filter="url(#glow)" opacity=".5"/>
+    <use xlink:href="#note" fill="url(#body)"/>
+
+    <g id="facets" clip-path="url(#silhouette)">
+      <path fill="url(#flag)" d="M558 181C556 307 786 367 665 574L820 574L820 166Z"/>
+      <path fill="url(#tip)" d="M558 181C560 298 822 369 665 574C767 386 579 329 558 181Z"/>
+      <path fill="url(#tail)" d="M555 181C554 306 779 367 665 574C794 364 562 299 561 181Z"/>
+      <path fill="url(#caustic)" d="M587 238C628 265 786 365 665 574C733 532 780 416 694 324C652 281 618 272 587 238Z"/>
+      <path fill="url(#rimLight)" d="M491 204L558 181C564 262 629 253 694 324C625 255 558 278 546 202L505 216V575C505 609 485 627 453 617Q397 600 345 631L393 558H474V197Z"/>
+      <path fill="url(#rimLight)" d="M549 651V383C549 307 692 354 704 439C681 384 630 364 596 359C576 356 564 365 564 387V649Z"/>
+
+      <path d="M505 246C505 438 569 504 549 649C548 483 478 465 505 246Z" fill="url(#flute)"/>
+      <path fill="url(#heel)" d="M275 532H586V864H275Z"/>
+      <g id="spiral" transform="translate(0 1)">
+        <use xlink:href="#curl" fill="url(#petal)"/>
+        <use xlink:href="#curl" fill="url(#violet)" transform="rotate(60 428 725)"/>
+        <use xlink:href="#curl" fill="url(#petal)" transform="rotate(120 428 725)"/>
+        <use xlink:href="#curl" fill="url(#violet)" transform="rotate(180 428 725)"/>
+        <use xlink:href="#curl" fill="url(#petal)" transform="rotate(240 428 725)"/>
+        <use xlink:href="#curl" fill="url(#violet)" transform="rotate(300 428 725)"/>
+        <use xlink:href="#curlEdge"/>
+        <use xlink:href="#curlEdge" transform="rotate(60 428 725)"/>
+        <use xlink:href="#curlEdge" transform="rotate(120 428 725)"/>
+        <use xlink:href="#curlEdge" transform="rotate(180 428 725)"/>
+        <use xlink:href="#curlEdge" transform="rotate(240 428 725)"/>
+        <use xlink:href="#curlEdge" transform="rotate(300 428 725)"/>
+        <circle fill="url(#pearl)" cx="428" cy="725" r="114"/>
+      </g>
+      <path d="M491 438C491 573 598 646 507 794C577 696 480 552 491 438Z" fill="url(#flute)"/>
+    </g>
+
+    <!-- Reflective ribbon across the stem. -->
+    <path fill="url(#shadow)" d="M491 416C488 517 586 586 544 750C576 688 603 534 491 416Z"/>
+    <use xlink:href="#wrap" fill="url(#ribbon)"/>
+    <use xlink:href="#wrap" fill="url(#layer)"/>
+    <path fill="url(#wrapEdge)" d="M491 347C481 460 629 523 564 692C610 536 469 451 491 347Z"/>
+    <path fill="url(#flow)" d="M491 347C481 460 629 523 564 692C578 544 448 498 491 347Z"/>
+    <path d="M491 347C437 534 574 570 564 692C580 566 453 508 491 347Z" fill="url(#rimLight)"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+[package]
+name = "chocolate-core"
+version = "0.1.0"
+edition = "2021"
+description = "巧克力音乐的共享模型与音乐源抽象"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"
+# `CloudService` 要能放进 `Box<dyn>` —— 原生 async fn in trait 不支持 dyn，
+# 所以用这个宏把异步方法转成返回 `Pin<Box<dyn Future>>`。
+async-trait = "0.1"
+
+[dev-dependencies]
+serde_json = "1"
